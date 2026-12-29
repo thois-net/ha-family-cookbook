@@ -18,9 +18,7 @@ Connect [The Family Cookbook](https://family-cookbook.net) to **Home Assistant**
 3. Install **The Family Cookbook** and restart Home Assistant.
 4. Go to **Settings → Devices & Services → Add Integration → The Family Cookbook**.
 5. Enter:
-   - **Family Cookbook URL**: `https://cookbook.thois.net`
    - **MCP Bearer Token**: Create one in The Family Cookbook under **Settings → AI integrations (MCP)** with **Read** permission.
-   - **Google Cast App ID**: `53491970` (default).
 
 ## Service: `family_cookbook.cast_recipe`
 
@@ -32,4 +30,4 @@ data:
 ```
 
 ### Tip: Pair with Home Assistant's Built-in MCP Client
-For full conversational cooking Q&A and saving new recipes via Assist/Gemini in Home Assistant, you can also add Home Assistant's built-in **Model Context Protocol (MCP)** integration pointing to `https://cookbook.thois.net/api/mcp` with your MCP Bearer Token.
+For full conversational cooking Q&A and saving new recipes via Assist/Gemini in Home Assistant, you can also add Home Assistant's built-in **Model Context Protocol (MCP)** integration pointing to `https://family-cookbook.net/api/mcp` with your MCP Bearer Token.

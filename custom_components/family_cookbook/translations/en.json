@@ -5,9 +5,7 @@
         "title": "Connect to The Family Cookbook",
         "description": "Generate an MCP token in The Family Cookbook (Settings → AI integrations) and paste it below.",
         "data": {
-          "base_url": "Family Cookbook URL",
-          "mcp_token": "MCP Bearer Token",
-          "cast_app_id": "Google Cast App ID"
+          "mcp_token": "MCP Bearer Token"
         }
       }
     },
@@ -25,9 +23,7 @@
       "init": {
         "title": "Family Cookbook options",
         "data": {
-          "base_url": "Family Cookbook URL",
-          "mcp_token": "MCP Bearer Token",
-          "cast_app_id": "Google Cast App ID"
+          "mcp_token": "MCP Bearer Token"
         }
       }
     },

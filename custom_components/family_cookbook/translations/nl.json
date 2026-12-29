@@ -5,9 +5,7 @@
         "title": "Koppel met Het Familie Kookboek",
         "description": "Maak een MCP-token aan in Het Familie Kookboek (Instellingen → AI-integraties) en plak het hieronder.",
         "data": {
-          "base_url": "Familie Kookboek URL",
-          "mcp_token": "MCP Bearer-token",
-          "cast_app_id": "Google Cast App ID"
+          "mcp_token": "MCP Bearer-token"
         }
       }
     },
@@ -25,9 +23,7 @@
       "init": {
         "title": "Familie Kookboek instellingen",
         "data": {
-          "base_url": "Familie Kookboek URL",
-          "mcp_token": "MCP Bearer-token",
-          "cast_app_id": "Google Cast App ID"
+          "mcp_token": "MCP Bearer-token"
         }
       }
     },

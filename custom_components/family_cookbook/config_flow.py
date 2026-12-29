@@ -30,12 +30,7 @@ def _build_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
     d = defaults or {}
     return vol.Schema(
         {
-            vol.Required(CONF_BASE_URL, default=d.get(CONF_BASE_URL, DEFAULT_BASE_URL)): str,
             vol.Required(CONF_MCP_TOKEN, default=d.get(CONF_MCP_TOKEN, "")): str,
-            vol.Optional(
-                CONF_CAST_APP_ID,
-                default=d.get(CONF_CAST_APP_ID, DEFAULT_CAST_APP_ID),
-            ): str,
         }
     )
 
@@ -51,12 +46,9 @@ class FamilyCookbookConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            base_url = user_input[CONF_BASE_URL].strip().rstrip("/")
+            base_url = DEFAULT_BASE_URL
             token = user_input[CONF_MCP_TOKEN].strip()
-            cast_app_id = (
-                user_input.get(CONF_CAST_APP_ID, DEFAULT_CAST_APP_ID).strip()
-                or DEFAULT_CAST_APP_ID
-            )
+            cast_app_id = DEFAULT_CAST_APP_ID
 
             client = FamilyCookbookClient(
                 async_get_clientsession(self.hass),
@@ -98,7 +90,7 @@ class FamilyCookbookConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class FamilyCookbookOptionsFlow(config_entries.OptionsFlow):
-    """Handle options flow for updating token or Cast App ID."""
+    """Handle options flow for updating the MCP token."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         self._entry = config_entry
@@ -110,12 +102,9 @@ class FamilyCookbookOptionsFlow(config_entries.OptionsFlow):
         current = {**self._entry.data, **self._entry.options}
 
         if user_input is not None:
-            base_url = user_input[CONF_BASE_URL].strip().rstrip("/")
+            base_url = DEFAULT_BASE_URL
             token = user_input[CONF_MCP_TOKEN].strip()
-            cast_app_id = (
-                user_input.get(CONF_CAST_APP_ID, DEFAULT_CAST_APP_ID).strip()
-                or DEFAULT_CAST_APP_ID
-            )
+            cast_app_id = DEFAULT_CAST_APP_ID
             client = FamilyCookbookClient(
                 async_get_clientsession(self.hass),
                 base_url,

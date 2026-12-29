@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Koppel met Het Familie Kookboek",
+        "description": "Maak een MCP-token aan in Het Familie Kookboek (Instellingen → AI-integraties) en plak het hieronder.",
+        "data": {
+          "base_url": "Familie Kookboek URL",
+          "mcp_token": "MCP Bearer-token",
+          "cast_app_id": "Google Cast App ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met het MCP-endpoint van Het Familie Kookboek.",
+      "invalid_auth": "Ongeldig of verlopen MCP-token.",
+      "unknown": "Onverwachte fout."
+    },
+    "abort": {
+      "already_configured": "Deze Familie Kookboek-server is al geconfigureerd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Familie Kookboek instellingen",
+        "data": {
+          "base_url": "Familie Kookboek URL",
+          "mcp_token": "MCP Bearer-token",
+          "cast_app_id": "Google Cast App ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met het MCP-endpoint van Het Familie Kookboek.",
+      "invalid_auth": "Ongeldig of verlopen MCP-token.",
+      "unknown": "Onverwachte fout."
+    }
+  }
+}

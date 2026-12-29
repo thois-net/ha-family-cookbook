@@ -1,0 +1,29 @@
+cast_recipe:
+  name: Cast recipe to Nest Hub
+  description: Search for a recipe in The Family Cookbook and cast it directly to a Google Nest Hub or Chromecast display.
+  fields:
+    entity_id:
+      name: Cast display
+      description: The Google Nest Hub or Chromecast media_player entity to display the recipe on.
+      required: true
+      selector:
+        entity:
+          domain: media_player
+          integration: cast
+    query:
+      name: Recipe search
+      description: Recipe name or keyword to search for (e.g. "Oma's pancakes").
+      required: false
+      example: "Oma's pancakes"
+      selector:
+        text:
+    recipe_id:
+      name: Recipe ID
+      description: Exact recipe ID (optional if query is provided).
+      required: false
+      selector:
+        text:
+
+refresh:
+  name: Refresh data
+  description: Refresh recipes count, upcoming meal plans, and grocery list from The Family Cookbook.

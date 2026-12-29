@@ -1,0 +1,12 @@
+{
+  "domain": "family_cookbook",
+  "name": "The Family Cookbook",
+  "codeowners": ["@thois-net"],
+  "config_flow": true,
+  "dependencies": ["cast"],
+  "documentation": "https://github.com/thois-net/ha-family-cookbook",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/thois-net/ha-family-cookbook/issues",
+  "version": "0.1.0"
+}

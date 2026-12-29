@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to The Family Cookbook",
+        "description": "Generate an MCP token in The Family Cookbook (Settings → AI integrations) and paste it below.",
+        "data": {
+          "base_url": "Family Cookbook URL",
+          "mcp_token": "MCP Bearer Token",
+          "cast_app_id": "Google Cast App ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to The Family Cookbook MCP endpoint.",
+      "invalid_auth": "Invalid or expired MCP token.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Family Cookbook server is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family Cookbook options",
+        "data": {
+          "base_url": "Family Cookbook URL",
+          "mcp_token": "MCP Bearer Token",
+          "cast_app_id": "Google Cast App ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to The Family Cookbook MCP endpoint.",
+      "invalid_auth": "Invalid or expired MCP token.",
+      "unknown": "Unexpected error."
+    }
+  }
+}

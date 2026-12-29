@@ -1,5 +1,7 @@
 # The Family Cookbook — Home Assistant Integration
 
+![The Family Cookbook logo](custom_components/family_cookbook/brand/logo@2x.png)
+
 Connect [The Family Cookbook](https://family-cookbook.net) to **Home Assistant** to cast recipes hands-free to any **Google Nest Hub** in your house, track upcoming planned meals, and sync your 7-day grocery list.
 
 ## Features
@@ -19,6 +21,8 @@ Connect [The Family Cookbook](https://family-cookbook.net) to **Home Assistant**
 4. Go to **Settings → Devices & Services → Add Integration → The Family Cookbook**.
 5. Enter:
    - **MCP Bearer Token**: Create one in The Family Cookbook under **Settings → AI integrations (MCP)** with **Read** permission.
+
+The integration's bundled icon and logo appear in Home Assistant 2026.3 and later.
 
 ## Service: `family_cookbook.cast_recipe`
 

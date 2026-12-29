@@ -10,7 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, llm
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import FamilyCookbookClient
@@ -28,8 +28,10 @@ from .const import (
     SERVICE_REFRESH,
 )
 from .coordinator import FamilyCookbookCoordinator
+from .llm_api import FamilyCookbookLLMAPI
 
 _LOGGER = logging.getLogger(__name__)
+_LLM_UNREGISTER_KEY = f"{DOMAIN}_llm_unregister"
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.TODO]
 
@@ -60,6 +62,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     _async_register_services(hass)
+    _async_register_llm_api(hass)
     return True
 
 
@@ -75,7 +78,22 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if not hass.data.get(DOMAIN):
             hass.services.async_remove(DOMAIN, SERVICE_CAST_RECIPE)
             hass.services.async_remove(DOMAIN, SERVICE_REFRESH)
+            unreg = hass.data.pop(_LLM_UNREGISTER_KEY, None)
+            if callable(unreg):
+                unreg()
     return unload_ok
+
+
+def _async_register_llm_api(hass: HomeAssistant) -> None:
+    """Register the native Assist / Gemini LLM API once."""
+    if _LLM_UNREGISTER_KEY in hass.data:
+        return
+    try:
+        hass.data[_LLM_UNREGISTER_KEY] = llm.async_register_api(
+            hass, FamilyCookbookLLMAPI(hass)
+        )
+    except Exception as err:  # noqa: BLE001
+        _LOGGER.warning("Could not register Family Cookbook LLM API: %s", err)
 
 
 def _async_register_services(hass: HomeAssistant) -> None:

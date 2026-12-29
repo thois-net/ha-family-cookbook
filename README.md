@@ -33,5 +33,15 @@ data:
   query: "Oma's pancakes"
 ```
 
-### Tip: Pair with Home Assistant's Built-in MCP Client
-For full conversational cooking Q&A and saving new recipes via Assist/Gemini in Home Assistant, you can also add Home Assistant's built-in **Model Context Protocol (MCP)** integration pointing to `https://family-cookbook.net/api/mcp` with your MCP Bearer Token.
+### Built-in Assist / Gemini Voice Tools (No OAuth Client ID/Secret Needed)
+
+This integration registers a native **The Family Cookbook** LLM API directly with Home Assistant Assist & Gemini using your MCP Bearer Token — you do **not** need Home Assistant's separate OAuth-based MCP Client integration.
+
+1. In Home Assistant, go to **Settings → Voice Assistants**.
+2. Open your **Assist** pipeline (e.g. **Google Generative AI / Gemini** or **OpenAI Conversation**).
+3. Under **Control Home Assistant / LLM APIs**, enable **The Family Cookbook**.
+4. Ask your assistant anything:
+   - *"What ingredients do I need for Oma's pancakes?"*
+   - *"Show Oma's pancakes on the kitchen display"*
+   - *"What's on our meal plan this week?"*
+   - *"Save this recipe to my Family Cookbook"* *(requires **Create & edit** token permission)*
